@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viz 1 — Top 10 Leading Causes of Death</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .small-muted { color:#6c757d; }
+    .meta-box{
+      background:#f8f9fa;
+      border:1px solid #e9ecef;
+      padding:14px 16px;
+      border-radius:10px;
+      margin-top:14px;
+    }
+    .insight-box{
+      background:#fff;
+      border-left:4px solid #0d6efd;
+      padding:14px 16px;
+      border-radius:10px;
+      margin-top:14px;
+    }
+    .chart-wrap{
+      background:#fff;
+      border:1px solid #e9ecef;
+      border-radius:12px;
+      padding:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Visualization</span>
+      <a class="btn btn-outline-light btn-sm" href="index.html">← Back to Home</a>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <header class="mb-3">
+      <h1 class="h3 fw-bold mb-2">Viz 1: Top 10 Leading Causes of Death</h1>
+      <p class="small-muted mb-0">
+        This visualization reports the ten causes of death with the highest mortality counts in the United States
+        for the most recent year available in the dataset. It provides baseline context for interpreting overdose and
+        suicide outcomes relative to broader mortality patterns.
+      </p>
+    </header>
+
+    <!-- CHART -->
+    <div class="chart-wrap">
+      <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+      <div id="viz1_plot" style="width:100%; height:560px;"></div>
+
+      <script>
+        Plotly.newPlot(
+          "viz1_plot",
+          [
+            {
+              type: "bar",
+              x: ["Heart disease","Cancer","Unintentional injuries","CLRD","Stroke","Alzheimer's disease","Diabetes","Influenza and pneumonia","Kidney disease","Suicide"],
+              y: [695547,599108,200955,160201,146383,121404,83564,55672,50633,47173]
+            }
+          ],
+          {
+            title: { text: "Top 10 Leading Causes of Death (U.S.)", x: 0.5 },
+            xaxis: {
+              title: { text: "Cause of Death", standoff: 20 },
+              tickangle: -45,
+              automargin: true
+            },
+            yaxis: {
+              title: { text: "Number of Deaths", standoff: 12 },
+              automargin: true
+            },
+            margin: { l: 80, r: 30, t: 70, b: 140 }, 
+            bargap: 0.25
+          },
+          { responsive: true }
+        );
+      </script>
+    </div>
+
+    <!-- META -->
+    <section class="meta-box">
+      <div><strong>Data Source:</strong> CDC / NCHS — Leading Causes of Death (United States, CSV).</div>
+      <div><strong>Fields Used:</strong> Year, State, Cause Name, Deaths.</div>
+      <div class="small-muted mt-1">
+        Notes: “All causes” is excluded because it is an aggregate category and would dominate comparisons.
+        Counts shown are summed at the national level for the selected year.
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="insight-box">
+      <strong>Insights:</strong>
+      <ol class="mb-0">
+        <li>Mortality is highly concentrated among a small number of causes, with heart disease and cancer accounting for far more deaths than all other categories in the top ten.</li>
+        <li>Injury-related causes, including unintentional injuries and suicide, appear alongside chronic diseases, indicating their relevance within the national mortality profile despite lower absolute counts.</li>
+        <li>Overdose deaths are embedded within broader injury categories here, which explains why their rapid growth becomes more visible only when isolated in Viz 3.</li>
+        <li>This snapshot provides a baseline for interpreting later trend-based visualizations (Viz 2, Viz 3, and Viz 6), which show how different causes evolve over time.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

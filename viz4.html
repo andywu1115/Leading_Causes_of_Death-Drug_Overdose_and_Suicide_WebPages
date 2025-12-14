@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viz 4 — Overdose Mortality by Drug Involvement</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .small-muted { color:#6c757d; }
+    .meta-box{
+      background:#f8f9fa;
+      border:1px solid #e9ecef;
+      padding:14px 16px;
+      border-radius:10px;
+      margin-top:14px;
+    }
+    .insight-box{
+      background:#fff;
+      border-left:4px solid #dc3545;
+      padding:14px 16px;
+      border-radius:10px;
+      margin-top:14px;
+    }
+    .chart-wrap{
+      background:#fff;
+      border:1px solid #e9ecef;
+      border-radius:12px;
+      padding:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+      <span class="navbar-brand fw-bold">Visualization</span>
+      <a class="btn btn-outline-light btn-sm" href="index.html">← Back to Home</a>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <header class="mb-3">
+      <h1 class="h3 fw-bold mb-2">Viz 4: Overdose Mortality by Drug Involvement (U.S.)</h1>
+      <p class="small-muted mb-0">
+        This visualization decomposes the national overdose death rate by drug involvement, allowing direct comparison
+        across major substance categories. By separating overall overdose mortality into opioid-related and other
+        drug-specific trends, this figure explains which substances are most strongly associated with the increases
+        observed in the national overdose trend shown in Viz 3.
+      </p>
+    </header>
+
+    <!-- CHART -->
+    <div class="chart-wrap">
+      <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>                <div id="e91db858-8479-46b9-85a7-d464f038ccf3" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script type="text/javascript">                                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("e91db858-8479-46b9-85a7-d464f038ccf3")) {                    Plotly.newPlot(                        "e91db858-8479-46b9-85a7-d464f038ccf3",                        [{"hovertemplate":"Drug Type=Drug overdose deaths involving any opioid\u003cbr\u003eYear=%{x}\u003cbr\u003eDeath Rate (per 100,000)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Drug overdose deaths involving any opioid","line":{"color":"#636efa","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"Drug overdose deaths involving any opioid","orientation":"v","showlegend":true,"x":[1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],"xaxis":"x","y":[2.9,3.0,3.3,4.1,4.5,4.7,5.05,5.9,6.1,6.4,6.65,6.8,7.3,7.4,7.9,9.0,10.350000000000001,13.2,14.75,14.45],"yaxis":"y","type":"scatter"},{"hovertemplate":"Drug Type=Drug overdose deaths involving heroin\u003cbr\u003eYear=%{x}\u003cbr\u003eDeath Rate (per 100,000)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Drug overdose deaths involving heroin","line":{"color":"#EF553B","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"Drug overdose deaths involving heroin","orientation":"v","showlegend":true,"x":[1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],"xaxis":"x","y":[0.7,0.7,0.6,0.7,0.7,0.6,0.7,0.7,0.8,1.0,1.1,1.0,1.4,1.9,2.6500000000000004,3.3499999999999996,4.05,4.85,4.85,4.65],"yaxis":"y","type":"scatter"},{"hovertemplate":"Drug Type=Drug overdose deaths involving methadone\u003cbr\u003eYear=%{x}\u003cbr\u003eDeath Rate (per 100,000)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Drug overdose deaths involving methadone","line":{"color":"#00cc96","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"Drug overdose deaths involving methadone","orientation":"v","showlegend":true,"x":[1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],"xaxis":"x","y":[0.3,0.4,0.5,0.8,1.0,1.3,1.5,1.8,1.8,1.6,1.5,1.5,1.4,1.25,1.1,1.1,1.0,1.0,1.0,0.9],"yaxis":"y","type":"scatter"},{"hovertemplate":"Drug Type=Drug overdose deaths involving natural and semisynthetic opioids\u003cbr\u003eYear=%{x}\u003cbr\u003eDeath Rate (per 100,000)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Drug overdose deaths involving natural and semisynthetic opioids","line":{"color":"#ab63fa","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"Drug overdose deaths involving natural and semisynthetic opioids","orientation":"v","showlegend":true,"x":[1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],"xaxis":"x","y":[1.0,1.0,1.2,1.5,1.7,1.8,1.95,2.3499999999999996,2.7,3.0,3.1500000000000004,3.5,3.75,3.5,3.55,3.8,3.95,4.45,4.45,3.8],"yaxis":"y","type":"scatter"},{"hovertemplate":"Drug Type=Drug overdose deaths involving other synthetic opioids (other than methadone)\u003cbr\u003eYear=%{x}\u003cbr\u003eDeath Rate (per 100,000)=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Drug overdose deaths involving other synthetic opioids (other than methadone)","line":{"color":"#FFA15A","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"Drug overdose deaths involving other synthetic opioids (other than methadone)","orientation":"v","showlegend":true,"x":[1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018],"xaxis":"x","y":[0.3,0.3,0.3,0.45,0.5,0.6,0.6,0.9,0.7,0.8,1.0,1.0,0.8500000000000001,0.8,1.0,1.75,3.05,6.1,8.85,9.75],"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmapgl":[{"type":"heatmapgl","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Year"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Death Rate (per 100,000)"}},"legend":{"title":{"text":"Drug Type"},"tracegroupgap":0},"title":{"text":"Drug Overdose Death Rates by Drug Type (U.S., All Persons, All Ages)"}},                        {"responsive": true}                    )                };                            </script>        </div>
+    </div>
+
+    <!-- META -->
+    <section class="meta-box">
+      <div><strong>Data Source:</strong> CDC / NCHS — Drug Overdose Death Rates (United States, CSV).</div>
+      <div><strong>Fields Used:</strong> year, drug_type, death_rate_per_100k.</div>
+      <div class="small-muted mt-1">
+        Notes: Drug categories may overlap conceptually (e.g., opioid-related categories are subsets of total overdose).
+        Lines should be interpreted as parallel trends rather than additive components.
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section class="insight-box">
+      <strong>Insights:</strong>
+      <ol class="mb-0">
+        <li>
+          Drug categories exhibit markedly different growth patterns, indicating that the overdose crisis is not driven
+          uniformly across substances.
+        </li>
+        <li>
+          Some categories show sharper increases than others, suggesting changes in drug supply, potency, or patterns
+          of use over time.
+        </li>
+        <li>
+          These drug-specific trends explain the periods of acceleration observed in the overall overdose trajectory
+          in Viz 3.
+        </li>
+        <li>
+          Identifying dominant drug categories provides the foundation for demographic analysis in Viz 5 and
+          age-based comparisons in Viz 9.
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

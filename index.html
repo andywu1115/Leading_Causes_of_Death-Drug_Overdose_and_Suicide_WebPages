@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding U.S. Mortality Patterns</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .nav-logo {
+      width: 110px;
+      height: 55px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .hero-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .section-title { margin-top: 48px; }
+    .card-soft {
+      border: 1px solid #e6e6e6;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      padding: 24px;
+    }
+    .small-muted {
+      color: #6c757d;
+      font-size: 0.95rem;
+    }
+    .viz-grid a { text-decoration: none; }
+    .viz-tile {
+      border: 1px solid #e9ecef;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      height: 100%;
+      transition: transform 0.08s ease-in-out;
+    }
+    .viz-tile:hover { transform: translateY(-2px); }
+    .viz-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #f1f3f5;
+      display: block;
+    }
+    .viz-body { padding: 14px 14px 16px 14px; }
+    .viz-kicker { font-size: 0.85rem; color:#6c757d; margin-bottom: 6px; }
+    .viz-title { font-weight: 700; margin: 0 0 6px 0; }
+    .viz-desc { margin: 0; color:#495057; font-size: 0.95rem; }
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #f1f3f5;
+      color:#495057;
+      font-size: 0.82rem;
+      margin-right: 6px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-3" href="index.html">
+        <img
+          src="https://media.post.rvohealth.io/wp-content/uploads/2020/08/drug-overdose_thumb-1-732x549.jpg"
+          alt="Project logo"
+          class="nav-logo"
+        >
+        <span>U.S. Mortality Analysis</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#topic">Topic</a></li>
+          <li class="nav-item"><a class="nav-link" href="#questions">Research Questions</a></li>
+          <li class="nav-item"><a class="nav-link" href="#data">Data Sources</a></li>
+          <li class="nav-item"><a class="nav-link" href="#audience">Audience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#visuals">Visualizations</a></li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-warning" href="viz1.html">Start Exploring →</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="bg-dark text-white text-center py-5">
+    <div class="container">
+      <h1 class="fw-bold mb-2">
+        Understanding U.S. Mortality Patterns:
+        Leading Causes of Death, Drug Overdose, and Suicide
+      </h1>
+      <p class="mb-0">
+        A comparative, data-driven analysis of national mortality trends and demographic disparities in the United States.
+      </p>
+    </div>
+  </div>
+
+  <!-- IMAGE -->
+  <div class="container my-4">
+    <img
+      src="https://assets3.cbsnewsstatic.com/hub/i/r/2023/10/27/d8806333-4b0a-4aed-a4bb-26cfaa452543/thumbnail/640x360/bc4f7e9d3b501aba3a8efffd2225ae90/23pkg-jk-hfr-safe-injection-transfer-transfer-frame-1397.jpg"
+      alt="Public health and overdose prevention"
+      class="hero-img shadow"
+    >
+  </div>
+
+  <!-- TOPIC -->
+  <div id="topic" class="container section-title">
+    <div class="card-soft">
+      <h2>Project Topic</h2>
+      <p class="small-muted mb-0">
+        This project examines mortality patterns in the United States by comparing traditional leading causes of death
+        with two critical public health concerns: drug overdose and suicide. Using nationally compiled datasets from
+        the Centers for Disease Control and Prevention (CDC) and a complementary case-level dataset from Connecticut,
+        the analysis evaluates how these outcomes change over time, how they differ by sex and age group, and how
+        overdose mortality varies by drug involvement. The visualizations are designed to contextualize overdose and
+        suicide within the broader landscape of U.S. mortality and to identify demographic groups facing elevated risk.
+      </p>
+    </div>
+  </div>
+
+  <!-- RESEARCH QUESTIONS -->
+  <div id="questions" class="container section-title">
+    <h2>Research Questions</h2>
+    <ol class="mt-3 small-muted">
+      <li>Which leading cause of death accounts for the highest number of deaths in the United States?</li>
+      <li>How have the top leading causes of death changed over time at the national level?</li>
+      <li>How have drug overdose death rates evolved in the United States since 1999?</li>
+      <li>Which categories of drugs are most strongly associated with increases in overdose death rates?</li>
+      <li>How do drug overdose death rates differ by sex?</li>
+      <li>How have suicide death rates changed over time in the United States?</li>
+      <li>How do suicide death rates differ by sex in a recent year?</li>
+      <li>Which age groups experience the highest suicide death rates?</li>
+      <li>How did drug overdose death rates by age group change between 2007 and 2017?</li>
+    </ol>
+  </div>
+
+  <!-- DATA SOURCES (4) -->
+  <div id="data" class="container section-title">
+    <h2>Data Sources</h2>
+    <ul class="mt-3 small-muted">
+      <li>
+        <strong>CDC / National Center for Health Statistics — Leading Causes of Death (CSV):</strong>
+        national counts of deaths by cause and year.
+      </li>
+      <li>
+        <strong>CDC / National Center for Health Statistics — Drug Overdose Death Rates (CSV):</strong>
+        age-adjusted overdose death rates by drug involvement and demographic categories.
+      </li>
+      <li>
+        <strong>CDC / National Center for Health Statistics — Suicide Death Rates (CSV):</strong>
+        suicide mortality rates by sex, race and Hispanic origin, and age group.
+      </li>
+      <li>
+        <strong>Connecticut Office of the Chief Medical Examiner — Accidental Drug-Related Deaths (CSV):</strong>
+        case-level overdose death records (2012–2024) with toxicology-based substance indicators.
+      </li>
+    </ul>
+    <p class="small-muted mb-0">
+      Each visualization page provides the specific filters, fields, and transformations applied to the underlying dataset.
+    </p>
+  </div>
+
+  <!-- AUDIENCE / USER PROFILES -->
+<div id="audience" class="container section-title">
+  <div class="card-soft">
+    <h2>Intended Audience and Use Cases</h2>
+    <p class="small-muted mb-3">
+      This website is designed for users who benefit from concise, evidence-based summaries of mortality patterns and
+      who wish to compare drug overdose and suicide to broader causes of death. The visualizations prioritize clarity,
+      comparability across years and subgroups, and interpretability for non-specialist audiences.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card-soft h-100" style="padding:18px;">
+          <h5 class="fw-bold mb-2">Public Health Practitioners and Policy Analysts</h5>
+          <p class="small-muted mb-0">
+            Users seeking to identify population groups with elevated risk, interpret long-term trends, and communicate
+            changes in overdose and suicide outcomes to support prevention planning, resource allocation, and program evaluation.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card-soft h-100" style="padding:18px;">
+          <h5 class="fw-bold mb-2">Students and Researchers</h5>
+          <p class="small-muted mb-0">
+            Users who require a structured, data-driven overview of mortality trends for coursework, exploratory analysis,
+            or hypothesis generation, including comparisons by sex, age group, and drug involvement categories.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card-soft h-100" style="padding:18px;">
+          <h5 class="fw-bold mb-2">General Public and Data Journalism Readers</h5>
+          <p class="small-muted mb-0">
+            Users interested in understanding how overdose and suicide contribute to national mortality, who may find
+            the demographic and temporal contrasts informative, surprising, or engaging when presented as interactive visuals.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="small-muted mt-3 mb-0">
+      Although the topic is serious, the site is intentionally designed to make complex public health statistics
+      accessible and interpretable through straightforward charts and brief, evidence-based interpretation on each visualization page.
+    </p>
+  </div>
+</div>
+
+  <!-- VISUALIZATIONS -->
+  <div id="visuals" class="container section-title">
+    <h2>Visualizations</h2>
+    <p class="small-muted mb-4">
+      The visualizations below are organized to progress from broad mortality context to overdose- and suicide-specific analyses.
+      Click a card to open the interactive figure. (Interpretive insights are provided on each visualization page.)
+    </p>
+
+    <div class="row g-3 viz-grid">
+
+      <!-- VIZ 1 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz1.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://www-doh.nj.gov/doh-shad/contentfile/image/topic/hero/Cemetery.jpg"
+                 alt="Viz 1 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 1</div>
+              <p class="viz-title">Top 10 Leading Causes of Death</p>
+              <p class="viz-desc">A national snapshot of the most common causes of mortality in the United States.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Bar</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 2 (updated image + removed the text you didn't want) -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz2.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://cdn.mos.cms.futurecdn.net/53SzawqC2Ky5mZEvMpLwZm.jpg"
+                 alt="Viz 2 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 2</div>
+              <p class="viz-title">Leading Causes of Death Over Time</p>
+              <p class="viz-desc">Trends in major causes of death in the United States across multiple years.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Line</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 3 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz3.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://www.justthinktwice.gov/sites/default/files/styles/slide/public/2023-02/Drug%20Overdose.jpeg?h=fb4309c3&itok=-BYCvYPh"
+                 alt="Viz 3 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 3</div>
+              <p class="viz-title">Drug Overdose Death Rate Over Time</p>
+              <p class="viz-desc">National trends in drug overdose mortality beginning in 1999.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Line</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 4 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz4.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://www.emergencyphysicians.org/siteassets/emphysicians/all-images/syntheticdrugs-resource800x494-main.jpg"
+                 alt="Viz 4 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 4</div>
+              <p class="viz-title">Overdose Mortality by Drug Involvement</p>
+              <p class="viz-desc">Comparison of overdose death rates across major drug categories.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Multi-line</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 5 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz5.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://images.squarespace-cdn.com/content/v1/535bcb2fe4b05fe61b320c51/1526645460180-FI8YNJX4COUAMKADN2L4/9112BD09-AAEF-426C-B3F7-320E66B58A53.JPG?format=1500w"
+                 alt="Viz 5 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 5</div>
+              <p class="viz-title">Overdose Death Rates by Sex</p>
+              <p class="viz-desc">Differences in overdose mortality trends between males and females.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Line</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 6 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz6.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://media.defense.gov/2016/Sep/15/2001634833/2000/2000/0/160913-F-EQ901-0006.JPG"
+                 alt="Viz 6 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 6</div>
+              <p class="viz-title">Suicide Death Rate Over Time</p>
+              <p class="viz-desc">National trends in suicide mortality beginning in 1999.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Line</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 7 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz7.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://media.istockphoto.com/id/1206446077/vector/sad-woman-think-about-suicide.jpg?s=612x612&w=0&k=20&c=LcT28bp5ntKIBkByeBGQuhiN8cn3Znc0CFyuMnA3dXE="
+                 alt="Viz 7 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 7</div>
+              <p class="viz-title">Suicide Death Rates by Sex (2017)</p>
+              <p class="viz-desc">A single-year comparison of suicide death rates between males and females.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Bar</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 8 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz8.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://comphc.org/wp-content/uploads/2025/02/AdobeStock_167068672-1024x694.jpeg"
+                 alt="Viz 8 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 8</div>
+              <p class="viz-title">Accidental Drug Overdose Deaths Over Time (Connecticut)</p>
+              <p class="viz-desc">Case-level trends in accidental overdose deaths in Connecticut from 2012 to 2024.</p>
+              <span class="tag">Connecticut</span><span class="tag">Line</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- VIZ 9 -->
+      <div class="col-md-6 col-lg-4">
+        <a href="viz9.html">
+          <div class="viz-tile">
+            <img class="viz-thumb"
+                 src="https://www.ridgefieldrecovery.com/wp-content/uploads/2023/04/Prescription-Drug-Overdose-rvr.jpg-1024x512.webp"
+                 alt="Viz 9 thumbnail">
+            <div class="viz-body">
+              <div class="viz-kicker">Viz 9</div>
+              <p class="viz-title">Overdose Death Rates by Age Group: 2007 vs 2017</p>
+              <p class="viz-desc">A decade comparison of overdose mortality rates across age groups.</p>
+              <span class="tag">CDC / NCHS</span><span class="tag">Grouped Bar</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="bg-dark text-white text-center py-3 mt-5">
+    <small>
+      Andy & Sam • Data Sources: CDC / NCHS and Connecticut Office of the Chief Medical Examiner • Interactive visuals built with Plotly
+    </small>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
